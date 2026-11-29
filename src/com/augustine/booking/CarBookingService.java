@@ -83,7 +83,7 @@ public class CarBookingService {
         }
 
         // Calculate inclusive rental days
-        long days = ChronoUnit.DAYS.between(startDate, endDate) + 1;
+        long days = ChronoUnit.DAYS.between(startDate, endDate);
 
         BigDecimal price = car.getRentalPricePerDay()
                 .multiply(BigDecimal.valueOf(days));

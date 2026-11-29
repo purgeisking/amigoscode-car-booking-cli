@@ -1,14 +1,31 @@
 package com.augustine.car;
 
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.UUID;
 
 public class CarArrayDataAccessService implements CarDAO {
 
-    private Car[] cars = new Car[10];
-    private int size = 0;
+    private Car[] cars = {
+            new Car(
+                    UUID.fromString("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"),
+                    "LT-001-AA",
+                    new BigDecimal("50000"),
+                    Brand.TOYOTA,
+                    false
+            ),
+
+            new Car(
+                    UUID.fromString("bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"),
+                    "LT-002-BB",
+                    new BigDecimal("75000"),
+                    Brand.TESLA,
+                    true
+            )
+    };
+    private int size = cars.length;
 
     @Override
     public void save(Car car) {

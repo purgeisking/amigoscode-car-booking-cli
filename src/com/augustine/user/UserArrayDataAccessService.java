@@ -7,8 +7,18 @@ import java.util.UUID;
 
 public class UserArrayDataAccessService implements UserDAO {
 
-    private User[] users = new User[10];
-    private int size = 0;
+    private User[] users = {
+            new User(
+                    UUID.fromString("11111111-1111-4111-8111-111111111111"),
+                    "Augustine Kalu"
+            ),
+
+            new User(
+                    UUID.fromString("22222222-2222-4222-8222-222222222222"),
+                    "John Doe"
+            )
+    };
+    private int size = users.length;
 
     @Override
     public void save(User user) {

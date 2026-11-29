@@ -5,10 +5,8 @@ import com.augustine.booking.CarBooking;
 import com.augustine.booking.CarBookingDAO;
 import com.augustine.booking.CarBookingFileDataAccessService;
 import com.augustine.booking.CarBookingService;
-import com.augustine.car.Brand;
-import com.augustine.car.CarArrayDataAccessService;
-import com.augustine.car.CarDAO;
-import com.augustine.car.CarService;
+import com.augustine.car.*;
+import com.augustine.user.User;
 import com.augustine.user.UserArrayDataAccessService;
 import com.augustine.user.UserDAO;
 import com.augustine.user.UserService;
@@ -47,15 +45,20 @@ public class Main {
 
             System.out.println("\n===== CAR BOOKING SYSTEM =====");
 
-            System.out.println("1. Register User");
-            System.out.println("2. Register Car");
-            System.out.println("3. Book Car");
-            System.out.println("4. View All Bookings");
-            System.out.println("5. View User Bookings");
-            System.out.println("6. View Car Bookings");
-            System.out.println("7. Find Booking By ID");
-            System.out.println("8. Delete Booking");
-            System.out.println("9. Exit");
+            System.out.println("""
+            1. Register User
+            2. Register Car
+            3. Book Car
+            4. View All Bookings
+            5. View User Bookings
+            6. View Car Bookings
+            7. Find Booking By ID
+            8. Delete Booking
+            9. View Available Cars
+            10. View Available Electric Cars
+            11. View All Users
+            12. Exit
+            """);
 
             System.out.print("Choose an option: ");
 
@@ -119,7 +122,7 @@ public class Main {
                     case "3" -> {
 
                         System.out.print("Enter Booking ID: ");
-                        UUID id = UUID.fromString(scanner.nextLine().trim());
+                        UUID id = UUID.randomUUID();
 
                         System.out.print("Enter User ID: ");
                         UUID userId = UUID.fromString(scanner.nextLine().trim());
@@ -241,9 +244,129 @@ public class Main {
                         System.out.println("Booking deleted successfully!");
                         System.out.println(deletedBooking);
                     }
+                    // VIEW AVAILABLE CARS
+                    case "9" -> {
+
+                        System.out.println("\n===== AVAILABLE CARS =====");
+
+                        System.out.print("Enter Start Date (yyyy-MM-dd): ");
+                        LocalDate startDate = LocalDate.parse(
+                                scanner.nextLine().trim()
+                        );
+
+                        System.out.print("Enter End Date (yyyy-MM-dd): ");
+                        LocalDate endDate = LocalDate.parse(
+                                scanner.nextLine().trim()
+                        );
+
+                        if (!endDate.isAfter(startDate)) {
+                            throw new IllegalArgumentException(
+                                    "End date must be after start date."
+                            );
+                        }
+
+                        Car[] cars = carService.findAllCars();
+
+                        boolean found = false;
+
+                        for (Car car : cars) {
+
+                            if (car == null) {
+                                continue;
+                            }
+
+                            boolean available = bookingService.isCarAvailable(
+                                    car.getId(),
+                                    startDate,
+                                    endDate
+                            );
+
+                            if (available) {
+                                System.out.println(car);
+                                found = true;
+                            }
+                        }
+
+                        if (!found) {
+                            System.out.println("No available cars found for these dates.");
+                        }
+                    }
+
+                    // VIEW AVAILABLE ELECTRIC CARS
+                    case "10" -> {
+
+                        System.out.println("\n===== AVAILABLE ELECTRIC CARS =====");
+
+                        System.out.print("Enter Start Date (yyyy-MM-dd): ");
+                        LocalDate startDate = LocalDate.parse(
+                                scanner.nextLine().trim()
+                        );
+
+                        System.out.print("Enter End Date (yyyy-MM-dd): ");
+                        LocalDate endDate = LocalDate.parse(
+                                scanner.nextLine().trim()
+                        );
+
+                        if (!endDate.isAfter(startDate)) {
+                            throw new IllegalArgumentException(
+                                    "End date must be after start date."
+                            );
+                        }
+
+                        Car[] cars = carService.findAllCars();
+
+                        boolean found = false;
+
+                        for (Car car : cars) {
+
+                            if (car == null) {
+                                continue;
+                            }
+
+                            if (car.isElectric()) {
+
+                                boolean available = bookingService.isCarAvailable(
+                                        car.getId(),
+                                        startDate,
+                                        endDate
+                                );
+
+                                if (available) {
+                                    System.out.println(car);
+                                    found = true;
+                                }
+                            }
+                        }
+
+                        if (!found) {
+                            System.out.println("No available electric cars found for these dates.");
+                        }
+                    }
+
+                    // VIEW ALL USERS
+                    case "11" -> {
+
+                        System.out.println("\n===== ALL REGISTERED USERS =====");
+
+                        User[] users = userService.findAllUsers();
+
+                        if (users.length == 0) {
+
+                            System.out.println("No registered users found.");
+
+                        } else {
+
+                            for (User user : users) {
+
+                                if (user != null) {
+                                    System.out.println(user);
+                                }
+                            }
+                        }
+                    }
 
                     // EXIT
-                    case "9" -> {
+                    case "12" -> {
 
                         running = false;
 
@@ -251,7 +374,7 @@ public class Main {
                     }
 
                     default -> System.out.println(
-                            "Invalid input. Choose from 1 - 9."
+                            "Invalid input. Choose from 1 - 12."
                     );
                 }
 

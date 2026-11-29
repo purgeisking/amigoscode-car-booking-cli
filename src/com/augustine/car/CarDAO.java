@@ -8,4 +8,5 @@ public interface CarDAO {
     public Car[] findAll();
     public Optional<Car> findById(UUID id);
     public Optional<Car> deleteById(UUID id);
+
 }
